@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "titulo": "A marmita filosofal",
+        "autor": "Daniel Lovaglio",
+        "ano": "2025"
+    },
+    {
+        "id": 2,
+        "titulo": "Como treinar o seu dragão",
+        "autor": "Pedro Ponciano",
+        "ano": "2024"
+    },
+    {
+        "id": 3,
+        "titulo": "O livro dos Negócios",
+        "autor": "Nicolas Coutinho",
+        "ano": "2025"
+    },
+    {
+        "id": 4,
+        "titulo": "Liberdade de Expressão",
+        "autor": "Monark",
+        "ano": "2012"
+    },
+    {
+        "id": 5,
+        "titulo": "Como combater a fome",
+        "autor": "Daniel Lovaglio",
+        "ano": "2023"
+    }
+]

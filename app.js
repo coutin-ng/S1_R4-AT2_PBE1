@@ -4,22 +4,34 @@ const PORT = 8081;
 const fs = require("fs");
 const path = require("path");
 
-app.get("/eventos", (req, res) => {
+app.get("/livros", (req, res) => {
     try {
 
-        const { data } = req.query
+        const { titulo, autor, ano } = req.query
 
-        const dados = fs.readFileSync("./eventos.json", "utf-8");
+        const dados = fs.readFileSync("./livros.json", "utf-8");
 
-        let eventos = JSON.parse(dados);
+        let livros = JSON.parse(dados);
 
-        if (data) {
+        if (titulo) {
 
-            eventos = eventos.filter(evento => evento.data.toLowerCase().includes(data.toLowerCase()));
-            
+            livros = livros.filter(livro => livro.titulo.toLowerCase().includes(titulo.toLowerCase()));
+
+        }
+        if (autor) {
+
+            livros = livros.filter(livro => livro.autor.toLowerCase().includes(autor.toLowerCase()));
+
+        }
+        if (ano) {
+
+            livros = livros.filter(livro => livro.ano.includes(ano));
+
         }
 
-        res.status(200).json(eventos);
+
+
+        res.status(200).json(livros);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
