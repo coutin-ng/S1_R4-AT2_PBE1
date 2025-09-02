@@ -15,7 +15,7 @@ app.get("/eventos", (req, res) => {
 
         if (data) {
 
-            eventos = eventos.filter(evento => evento.data.toLowerCase().includes(data.toLowerCase()));
+            eventos = eventos.filter(evento => evento.data.includes(data));
             
         }
 
