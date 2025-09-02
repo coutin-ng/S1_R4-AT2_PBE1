@@ -7,11 +7,19 @@ const path = require("path");
 app.get("/usuarios", (req, res) => {
     try {
 
+        const { nome } = req.query
+
         const dados = fs.readFileSync("./usuarios.json", "utf-8");
 
-        let produtos = JSON.parse(dados);
+        let usuarios = JSON.parse(dados);
 
-        res.status(200).json(produtos);
+        if (nome) {
+
+            usuarios = usuarios.filter(usuario => usuario.nome.toLowerCase().includes(nome.toLowerCase()));
+            
+        }
+
+        res.status(200).json(usuarios);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
