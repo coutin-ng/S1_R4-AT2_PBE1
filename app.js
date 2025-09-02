@@ -4,22 +4,26 @@ const PORT = 8081;
 const fs = require("fs");
 const path = require("path");
 
-app.get("/eventos", (req, res) => {
+app.get("/produtos/:pagina", (req, res) => {
     try {
 
-        const { data } = req.query
+        const { pagina } = req.params;
+        const { qtdPagina } = req.query || 10;
 
-        const dados = fs.readFileSync("./eventos.json", "utf-8");
+        const dados = fs.readFileSync("./produtos.json", "utf-8");
+        let produtos = JSON.parse(dados);
 
-        let eventos = JSON.parse(dados);
+        let qtd = produtos.length;
+        let inicio = (pagina - 1) * qtdPagina;
+        let fim = pagina * qtdPagina;
 
-        if (data) {
-
-            eventos = eventos.filter(evento => evento.data.includes(data));
-            
+        if (pagina * qtdPagina > qtd) {
+            return res.status(404).json({ messagem: "Não existe esta página" });
         }
 
-        res.status(200).json(eventos);
+        produtos = produtos.slice(inicio, fim);
+
+        res.status(200).json(produtos);
 
     } catch (error) {
         console.error("Erro ao ler o arquivo JSON", error);
